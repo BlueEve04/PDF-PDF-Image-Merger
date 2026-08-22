@@ -1,3 +1,76 @@
+## English
+
+### ✨ Features
+
+- 🖱 Add PDF / image files by drag-and-drop or click
+- 🔀 Reorder files with up / down buttons
+- 🔗 Merge everything into a single PDF
+- 🖼 Supports PDF, PNG, JPG, JPEG, BMP, TIFF, GIF, WEBP
+- 📏 Estimates output size and total pages before merging
+- 🪶 **Lossless PDF page copy — output size ≈ sum of inputs** (no rasterization bloat)
+- 🖍 **Keeps the visual "proof stamp" of digital signatures** (baked into page content,
+  while the signature validation itself is dropped)
+
+### 🛠 Requirements
+
+> ⚠️ Please use **Python 3.12** (or 3.10/3.11).
+> Python 3.13/3.14 bundles Tcl/Tk 9.x, which is incompatible with the `tkinterdnd2`
+> drag-and-drop extension and causes `this extension is compiled for Tcl 8.x`.
+
+- Windows
+- Python 3.12
+
+### 📦 Install
+
+```powershell
+python -m venv venv
+venv\Scripts\python -m pip install -r requirements.txt
+```
+
+### 🚀 Run
+
+```powershell
+venv\Scripts\python pdf_merger_gui.py
+```
+
+### 📐 Build exe
+
+```powershell
+venv\Scripts\python build_exe.py
+```
+
+Output: `dist\PDF合并工具.exe`
+
+To regenerate the icon:
+
+```powershell
+venv\Scripts\python make_icon.py
+```
+
+### 🗂 Project Structure
+
+```
+pdf_parser/
+├── pdf_merger_gui.py   # GUI (entry point)
+├── pdf_processor.py    # Core processing logic
+├── build_exe.py        # PyInstaller build script
+├── make_icon.py        # Generate icon.ico
+├── requirements.txt    # Dependencies
+└── icon.ico            # App icon
+```
+
+### 🔍 How it works
+
+- **PDF merging**: `bake()` flattens annotations / form fields (including the visual
+  stamp of digital signatures) into page content, then `insert_pdf()` copies pages
+  losslessly — text stays vector, so file size does not bloat.
+- **Image merging**: image pages are embedded with JPEG compression (quality
+  adjustable, default 90); transparent images get a white background.
+- The legacy rasterization implementation (`pdf_to_images` / `images_to_pdf` /
+  `merge_files_to_images`) is kept only for backward compatibility and is no longer used.
+
+---
+
 # PDF 与图片合并工具 PDF / PDF & Image Merger
 
 一个基于 Python + Tkinter 的桌面小工具：拖入多个 PDF / 图片文件，自由排序后合并为单个 PDF。
@@ -75,76 +148,3 @@ pdf_parser/
 - **图片合并**：图片页使用 JPEG 压缩嵌入（质量可调，默认 90），透明图自动铺白底。
 - 旧版「栅格化」实现（`pdf_to_images` / `images_to_pdf` / `merge_files_to_images`）
   仅作兼容保留，不再使用。
-
----
-
-## English
-
-### ✨ Features
-
-- 🖱 Add PDF / image files by drag-and-drop or click
-- 🔀 Reorder files with up / down buttons
-- 🔗 Merge everything into a single PDF
-- 🖼 Supports PDF, PNG, JPG, JPEG, BMP, TIFF, GIF, WEBP
-- 📏 Estimates output size and total pages before merging
-- 🪶 **Lossless PDF page copy — output size ≈ sum of inputs** (no rasterization bloat)
-- 🖍 **Keeps the visual "proof stamp" of digital signatures** (baked into page content,
-  while the signature validation itself is dropped)
-
-### 🛠 Requirements
-
-> ⚠️ Please use **Python 3.12** (or 3.10/3.11).
-> Python 3.13/3.14 bundles Tcl/Tk 9.x, which is incompatible with the `tkinterdnd2`
-> drag-and-drop extension and causes `this extension is compiled for Tcl 8.x`.
-
-- Windows
-- Python 3.12
-
-### 📦 Install
-
-```powershell
-python -m venv venv
-venv\Scripts\python -m pip install -r requirements.txt
-```
-
-### 🚀 Run
-
-```powershell
-venv\Scripts\python pdf_merger_gui.py
-```
-
-### 📐 Build exe
-
-```powershell
-venv\Scripts\python build_exe.py
-```
-
-Output: `dist\PDF合并工具.exe`
-
-To regenerate the icon:
-
-```powershell
-venv\Scripts\python make_icon.py
-```
-
-### 🗂 Project Structure
-
-```
-pdf_parser/
-├── pdf_merger_gui.py   # GUI (entry point)
-├── pdf_processor.py    # Core processing logic
-├── build_exe.py        # PyInstaller build script
-├── make_icon.py        # Generate icon.ico
-├── requirements.txt    # Dependencies
-└── icon.ico            # App icon
-```
-
-### 🔍 How it works
-
-- **PDF merging**: `bake()` flattens annotations / form fields (including the visual
-  stamp of digital signatures) into page content, then `insert_pdf()` copies pages
-  losslessly — text stays vector, so file size does not bloat.
-- **Image merging**: image pages are embedded with JPEG compression (quality
-  adjustable, default 90); transparent images get a white background.
-- The legacy rasterization implementation (`pdf_to_images` / `images_to_pdf` /
-  `merge_files_to_images`) is kept only for backward compatibility and is no longer used.
